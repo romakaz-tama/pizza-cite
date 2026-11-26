@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import { site } from "@/config/site";
+import { isDemoMode } from "@/config/flags";
 import { CartButton, CartDrawer, CartHydrator } from "@/components/CartDrawer";
 import "./globals.css";
 
@@ -23,6 +24,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-2">
           К содержимому
         </a>
+        {isDemoMode() && (
+          <div role="note" className="bg-ink px-4 py-2 text-center text-sm text-white">
+            <span className="mr-2 rounded bg-brand-500 px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide">Демо</span>
+            Демонстрационная версия сайта: заказы не принимаются и не доставляются
+          </div>
+        )}
         <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-[72px]">
             <Link href="/" className="flex items-center gap-3">

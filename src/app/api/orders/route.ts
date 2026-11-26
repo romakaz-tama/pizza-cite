@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { createOrder, OrderError } from "@/server/orders";
 import { rateLimit } from "@/server/rate-limit";
+import { isDemoMode } from "@/config/flags";
 
 export async function POST(req: Request) {
+  if (isDemoMode()) {
+    return NextResponse.json({ error: "Демо-версия: заказы не принимаются" }, { status: 403 });
+  }
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   if (!rateLimit(`order:${ip}`, 10, 60_000)) {
     return NextResponse.json({ error: "Слишком много попыток, попробуйте через минуту" }, { status: 429 });

@@ -9,6 +9,7 @@
 | `ADMIN_SESSION_SECRET` | желательно | ключ подписи сессий (≥ 32 символа) |
 | `ADMIN_USER` | нет | логин, по умолчанию `admin` |
 | `NEXT_PUBLIC_SITE_URL` | да | публичный адрес сайта (для SEO/OG) |
+| `DEMO_MODE` | нет | по умолчанию включён: плашка «Демо», заказы не принимаются. `0` — боевой режим |
 | `DB_PREPARE` | нет | `1` только при прямом подключении к PG без пулера |
 
 ---
@@ -75,6 +76,7 @@ docker compose exec -T db pg_restore -U pizza -d pizza --no-owner --clean < dump
 
 ## Чек-лист перед запуском
 
+- [ ] В Vercel задан `DEMO_MODE=0` (иначе заказы не принимаются)
 - [ ] Заменены название, телефон и адрес самовывоза в `src/config/site.ts`
 - [ ] Заданы сильные `ADMIN_PASSWORD` и `ADMIN_SESSION_SECRET`
 - [ ] `/api/health` отвечает `{"status":"ok"}`

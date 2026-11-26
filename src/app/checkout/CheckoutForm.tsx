@@ -14,7 +14,7 @@ import { QuantityStepper } from "@/components/QuantityStepper";
 type Fulfillment = "delivery" | "pickup";
 type Payment = "cash" | "card_on_delivery";
 
-export function CheckoutForm() {
+export function CheckoutForm({ demo }: { demo: boolean }) {
   const router = useRouter();
   const { lines, setQuantity, clear } = useCart();
   const hydrated = useCartHydrated();
@@ -171,6 +171,11 @@ export function CheckoutForm() {
             Минимальный заказ на доставку — {formatPrice(site.delivery.minOrder)}
           </p>
         )}
+        {demo && (
+          <p className="rounded-xl bg-stone-100 px-3 py-2 text-sm text-stone-700">
+            Это демонстрационная версия: можно пройти весь путь заказа, но отправка отключена.
+          </p>
+        )}
         {error && (
           <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
             {error}
@@ -178,10 +183,10 @@ export function CheckoutForm() {
         )}
         <button
           type="submit"
-          disabled={submitting || belowMin}
+          disabled={demo || submitting || belowMin}
           className="w-full rounded-full bg-brand-500 py-3.5 font-semibold text-white transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {submitting ? "Отправляем…" : `Оформить заказ на ${formatPrice(total)}`}
+          {demo ? "Демо-версия: заказ не отправляется" : submitting ? "Отправляем…" : `Оформить заказ на ${formatPrice(total)}`}
         </button>
         <p className="text-center text-xs text-muted">Итоговая сумма подтверждается при оформлении</p>
       </aside>
