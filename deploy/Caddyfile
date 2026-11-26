@@ -1,0 +1,7 @@
+# Automatic HTTPS via Let's Encrypt.
+{$DOMAIN} {
+	encode zstd gzip
+	@static path /_next/static/*
+	header @static Cache-Control "public, max-age=31536000, immutable"
+	reverse_proxy app:3000
+}
